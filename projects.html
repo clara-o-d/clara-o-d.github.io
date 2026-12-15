@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Clara Drysdale</title>
-<meta name="description" content="Things Clara built in Stanford mechanical engineering courses and on her own: a cast bundt pan and cake stand, award-winning ME 104 mechanisms, a pulley system, a ping-pong ball launcher and more.">
+<meta name="description" content="Things Clara designed, built, simulated and tested in Stanford mechanical engineering: an autonomous ocean-sensor winch for MBARI, award-winning ME 104 mechanisms, cast, machined and welded parts, Ansys Fluent CFD and heat transfer testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,11 +29,11 @@
   <div class="list">
     <h1 class="hand title">Projects</h1>
     <div class="group">
-      <p class="label">Coursework</p>
-      <a class="entry" href="#me103">
-        <div class="row"><h3>Cast bundt pan and cake stand</h3><span class="val">ME 103</span></div>
-        <p>Sand-cast aluminum pan, walnut and aluminum stand.</p>
-        <span class="chip">Winter 2026</span>
+      <p class="label">Design &amp; build</p>
+      <a class="entry" href="#me170">
+        <div class="row"><h3>Autonomous ocean-sensor winch</h3><span class="val">ME 170</span></div>
+        <p>System engineer on a winch for MBARI that lowers a sensor to 100 m. Trade studies, hand calcs, test fixtures.</p>
+        <span class="chip">2026–27 · team of five · in progress</span>
       </a>
       <a class="entry" href="#me104">
         <div class="row"><h3>Force-accuracy flexure</h3><span class="val">ME 104</span></div>
@@ -45,20 +45,33 @@
         <p>Project 3. Won the design award for lightest design.</p>
         <span class="chip">2026 · with Matilda Drewett and Colin Crown</span>
       </a>
+      <a class="entry" href="#me103">
+        <div class="row"><h3>Cast, machined and welded parts</h3><span class="val">ME 103</span></div>
+        <p>A hammer built to drawings, a welded sheet-metal toolbox, and a cast bundt pan and cake stand.</p>
+        <span class="chip">Winter 2026</span>
+      </a>
       <a class="entry" href="#me102">
         <div class="row"><h3>Pulley system and ball launcher</h3><span class="val">ME 102</span></div>
         <p>Cardboard prototypes first, then laser-cut acrylic and 3D printing.</p>
         <span class="chip">Fall 2025</span>
       </a>
-      <a class="entry" href="#me123">
-        <div class="row"><h3>Thermal simulation</h3><span class="val">ME 123</span></div>
-        <p>Heat transfer models in Ansys.</p>
-        <span class="chip">Fall 2026 · in progress</span>
+    </div>
+    <div class="group">
+      <p class="label">Simulation &amp; test</p>
+      <a class="entry" href="#me123-cfd">
+        <div class="row"><h3>Motorcycle windscreen CFD</h3><span class="val">ME 123</span></div>
+        <p>Does a taller windscreen add drag or remove it? A verified and validated RANS study in Ansys Fluent.</p>
+        <span class="chip">Fall 2026 · team of five</span>
       </a>
-      <a class="entry" href="#me170">
-        <div class="row"><h3>Mechatronics</h3><span class="val">ME 170A</span></div>
-        <p>Arduino, sensors and a lot of jumper wires.</p>
-        <span class="chip">Fall 2026 · in progress</span>
+      <a class="entry" href="#me123">
+        <div class="row"><h3>Heat transfer and transient flow</h3><span class="val">ME 123</span></div>
+        <p>Ansys thermal models, and vortex shedding behind a heated cylinder.</p>
+        <span class="chip">Fall 2026</span>
+      </a>
+      <a class="entry" href="#me149">
+        <div class="row"><h3>Thermal testing</h3><span class="val">ME 149</span></div>
+        <p>Thermocouples, IR and a heat gun: measuring fins and plates, then fitting the physics.</p>
+        <span class="chip">Spring 2026</span>
       </a>
     </div>
     <div class="group">
@@ -77,9 +90,10 @@
     <div class="head">
       <div>
         <p class="label">ME 103 · Product Realization</p>
-        <h2 class="hand subtitle">Bundt Pan &amp; Cake Stand</h2>
+        <h2 class="hand subtitle">Cast, Machined &amp; Welded</h2>
       </div>
-      <p>I 3D printed a pattern, sand-cast the pan in aluminum and cleaned it up by hand. The stand is a walnut top I turned on the wood lathe, sitting on an aluminum pedestal I turned and threaded on the metal lathe. Then I baked a cake in it.</p>
+      <p>ME 103 is a quarter in the Product Realization Lab. I made a hammer to engineering drawings: I sand-cast and finished a brass head, turned and threaded a steel handle on the lathe, and assembled them flush and straight with secure face inserts. I also formed and hemmed a sheet-metal toolbox and oxyacetylene-welded its corners.</p>
+      <p>For the final project I 3D printed a pattern, sand-cast the pan in aluminum and cleaned it up by hand. The stand is a walnut top I turned on the wood lathe, sitting on an aluminum pedestal I turned and threaded on the metal lathe. Then I baked a cake in it.</p>
     </div>
     <div class="trio">
       <figure class="crop"><img src="img/pattern.jpg" loading="lazy" width="1333" height="1600" alt="3D-printed grey bundt pan pattern with a thin wooden ring around its rim."><figcaption class="cap">The printed pattern</figcaption></figure>
@@ -152,15 +166,34 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="label">ME 123</p>
-        <h2 class="hand subtitle">Thermal Simulation</h2>
+        <p class="label">ME 123 · Computational Engineering</p>
+        <h2 class="hand subtitle">Heat Transfer &amp; Transient Flow</h2>
       </div>
-      <p>This quarter I'm modeling heat transfer in Ansys. Two so far: temperature along a heated pipe, and the temperature field through a finned cylinder.</p>
+      <p>In ME 123 I modeled heat transfer in Ansys: temperature along a heated pipe, and the temperature field through a finned cylinder.</p>
+      <p>I also simulated transient flow past a heated cylinder in Fluent, at low and high flow speeds, on a coarse and a fine mesh. At high speed, only the fine mesh showed the long, asymmetric wake and its vortex shedding, so the coarse mesh wasn't good enough even though its residuals looked converged. I then compared laminar and k–ω SST runs. Their temperature fields were nearly the same, so the turbulence model wasn't worth its extra cost here.</p>
     </div>
     <div class="pair">
       <figure class="tilt"><img src="img/me123-pipe.jpg" loading="lazy" width="752" height="566" alt="Ansys thermal result for a pipe, hot red interior and cooler blue outer wall, with a temperature scale in kelvin."></figure>
       <figure class="tilt r" style="max-width:420px"><img src="img/me123-fins.jpg" loading="lazy" width="950" height="1094" alt="Meshed finned cylinder on a block, colored by temperature from hot at the base to cool at the top fins."></figure>
     </div>
+    <div class="pair" style="margin-top:32px">
+      <figure><img src="img/me123-laminar.jpg" loading="lazy" width="1600" height="722" alt="Fluent velocity contours behind a cylinder in a channel, laminar model, with a wavy vortex street downstream."><figcaption>Laminar, fine mesh, t = 0.8 s</figcaption></figure>
+      <figure><img src="img/me123-sst.jpg" loading="lazy" width="1600" height="707" alt="Fluent velocity contours behind the same cylinder with the k-omega SST model; the waves are broader and smooth out sooner."><figcaption>k–ω SST, fine mesh, t = 0.8 s</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="detail" id="me123-cfd">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">ME 123 · Final project</p>
+        <h2 class="hand subtitle">Windscreen Drag</h2>
+      </div>
+      <p>A taller motorcycle windscreen catches more air, but it also shelters the rider. Which effect wins? Our team of five ran steady 2D RANS simulations (k–ω SST) in Ansys Fluent at 25 m/s for three windscreen heights. I ran and refined the simulations and co-wrote the report. We checked the results with a mesh study (under 1% change on the finest of three meshes, about 396,000 cells), a domain-size study and a validation case against a classic flat-wall experiment. On the validation case, our total drag came within 1% of the measured value.</p>
+      <p>The tallest screen gave the lowest total drag, about 4.5% below the shortest. It lifts the shear layer over the helmet and leaves the rider in a sheltered pocket. The screen itself carries more load, but the rider carries much less. <a href="mailto:claraod@stanford.edu">Email me for the full report.</a></p>
+    </div>
+    <figure><img src="img/me123-windscreen.jpg" loading="lazy" width="1600" height="1173" alt="Six CFD panels for tall, medium and short windscreens: velocity with streamlines on the left, showing recirculation behind the rider, and pressure coefficient on the right, high in front of the screen."><figcaption>Velocity and streamlines (left) and pressure coefficient (right) for the tall, medium and short screens.</figcaption></figure>
   </div>
 </section>
 
@@ -168,12 +201,39 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="label">ME 170A · Mechatronics</p>
-        <h2 class="hand subtitle">In Progress</h2>
+        <p class="label">ME 170 · Capstone Design</p>
+        <h2 class="hand subtitle">Autonomous Winch</h2>
       </div>
-      <p>This quarter's project: an Arduino, an ultrasonic distance sensor and a breadboard full of wires. More soon.</p>
+      <p>My capstone is with the Monterey Bay Aquarium Research Institute (MBARI). MBARI's BlueBoat, a small uncrewed surface boat, has no way to lower instruments, so our team of five is building a winch that drops a conductivity-temperature-depth (CTD) sensor to programmable depths down to 100 m. I'm the system engineer.</p>
+      <p>We chose a drum winch with a fairlead set for a 2° fleet angle instead of an active line-laying screw, after spooling 120 m of line at 2° and 6° and comparing the results. A pulley with a rotary encoder measures line payout. Over nine 12 m tests it averaged 0.39% error. Adding 0.3% line stretch from a load test, the total stays under our 1% requirement. Drag tests in a pool and hand calculations put the motor at 2 N·m and 125 RPM. The design review board approved the concept in December with a few action items, and we build and test the prototype next quarter.</p>
+      <p>We picked each sub-assembly through trade studies backed by hand calculations, experiments and catalog research. For spooling we compared a spinning reel, a capstan and a drum. Reels twist the line and would spin the sensor. For payout we compared counting drum turns, an optical flow sensor and an encoder pulley. The bridge test used a fixture that holds the fairlead at set positions relative to the drum. A free-body diagram of the sensor sets the line tension at 18 N for a 1 m/s downcast. The review board's action items were a zeroing system so payout error doesn't build up, a plan for encoder slip in waves, and a backup plan for on-water testing.</p>
     </div>
-    <figure class="tilt" style="max-width:520px"><img src="img/mechatronics.jpg" loading="lazy" width="1538" height="1600" alt="Arduino, breadboard and ultrasonic sensor wired up on a wooden table next to a laptop."></figure>
+    <div class="pair" style="align-items:center">
+      <figure class="tilt"><img src="img/me170-fleet-angle.jpg" loading="lazy" width="1400" height="891" alt="Two drums of red line side by side: wound at a 6 degree fleet angle the line piles up unevenly, and at 2 degrees it lays in neat even wraps."><figcaption>120 m of line spooled at a 6° and a 2° fleet angle</figcaption></figure>
+      <figure class="tilt r" style="max-width:420px"><img src="img/mechatronics.jpg" loading="lazy" width="1538" height="1600" alt="Arduino, breadboard and ultrasonic sensor wired up on a wooden table next to a laptop."><figcaption>Early mechatronics testing</figcaption></figure>
+    </div>
+    <div class="pair" style="align-items:center; margin-top:32px">
+      <figure><img src="img/me170-torque.jpg" loading="lazy" width="1537" height="1000" alt="Hand calculations: drum torque of 1.27 N·m times a 1.5 factor of safety gives 1.9 N·m gearbox output torque, and drum speed for 1 m/s gives 125 RPM."><figcaption>Sizing the gearbox output: 1.9 N·m with a 1.5 safety factor, 125 RPM</figcaption></figure>
+      <figure style="max-width:420px"><img src="img/me170-drive.jpg" loading="lazy" width="1160" height="826" alt="Block diagram: motor, gearbox and drum lowering the CTD at 1 m/s, labeled 2 N·m at 125 RPM."><figcaption>Drivetrain</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="detail" id="me149">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">ME 149 · Mechanical Measurements</p>
+        <h2 class="hand subtitle">Thermal Testing</h2>
+      </div>
+      <p>With Matilda Drewett and Angel Gunaman. We measured steady-state temperatures along copper, aluminum and stainless steel fins with thermocouples and an IR thermometer, then heated copper and steel plates with a heat gun and logged them cooling through an NI 9211 and cDAQ.</p>
+      <p>The IR readings were offset from the thermocouples in a consistent way: higher near the base of each fin and lower near the tip. Fitting the long-fin solution to the profiles gave convection coefficients of 11 to 21 W/m²K. Fitting lumped-capacitance curves to the plates gave about 135 to 157 W/m²K for copper. Biot numbers stayed below 0.1, so the lumped model held.</p>
+    </div>
+    <div class="trio" style="align-items:center">
+      <figure class="tilt"><img src="img/me149-setup.jpg" loading="lazy" width="1062" height="838" alt="Lab bench with a heat gun, a copper plate on a stand, thermocouple wires and a data acquisition module."></figure>
+      <figure><img src="img/me149-fins.jpg" loading="lazy" width="1455" height="1130" alt="Plot of thermocouple temperature versus distance from the fin base for copper, aluminum and stainless steel, with exponential fits; stainless drops fastest."><figcaption>Fin temperatures with long-fin fits</figcaption></figure>
+      <figure><img src="img/me149-cooling.jpg" loading="lazy" width="1152" height="865" alt="Plot of copper sheet temperature cooling from 50 to about 23 degrees C over 300 seconds for three runs."><figcaption>Copper plate cooling, three runs</figcaption></figure>
+    </div>
   </div>
 </section>
 
