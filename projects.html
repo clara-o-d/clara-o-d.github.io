@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Clara Drysdale</title>
-<meta name="description" content="Things Clara designed, built, simulated and tested in Stanford mechanical engineering: an autonomous ocean-sensor winch for MBARI, award-winning ME 104 mechanisms, cast, machined and welded parts, Ansys Fluent CFD and heat transfer testing.">
+<meta name="description" content="Things Clara designed, built, simulated and tested: a global data center cooling-water model, an autonomous ocean-sensor winch for MBARI, award-winning ME 104 mechanisms, cast, machined and welded parts, Ansys Fluent CFD and heat transfer testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,6 +28,14 @@
 <section class="split">
   <div class="list">
     <h1 class="hand title">Projects</h1>
+    <div class="group">
+      <p class="label">Independent</p>
+      <a class="entry" href="#water-model">
+        <div class="row"><h3>Data center cooling water</h3><span class="val">14,584 sites</span></div>
+        <p>How much water does it take to cool a data center, and where? An hourly model of three cooling designs, worldwide.</p>
+        <span class="chip">Dec 2026 · Python · public data</span>
+      </a>
+    </div>
     <div class="group">
       <p class="label">Design &amp; build</p>
       <a class="entry" href="#me170">
@@ -83,6 +91,25 @@
     </div>
   </div>
   <div class="photo"><img src="img/stand-pan.jpg" width="1538" height="1600" alt="The finished cast aluminum bundt pan next to the walnut cake stand."></div>
+</section>
+
+<section class="detail" id="water-model">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Independent project · December 2026</p>
+        <h2 class="hand subtitle">Cooling Water</h2>
+      </div>
+      <p>A data center turns nearly all of its electricity into heat, and getting rid of that heat often takes water. I built an hourly Python model of a nominal 30 MW data center with three cooling designs: outside air with evaporative pads, a chiller with an open cooling tower, and a closed liquid loop with a dry cooler. I ran it at seven U.S. towns and at 14,584 sites worldwide. Every humid-air calculation uses the site's real air pressure, checked against ASHRAE data and an independent steam-table hand calculation. How hard each cooling tower can recycle its water comes from the local utility's published water chemistry (silica, hardness, chloride).</p>
+      <p>Design choice dominates. Outside air with evaporative pads used 0.008–0.17 L per kWh of IT load. The cooling tower used 1.4–2.4 L/kWh, and it never had the lowest water use at any site in the world. At Denver and Cheyenne, thinner air raised fan power about 50%, and the cool, dry climate didn't make up for it. Dry air just meant the evaporative pads ran more. I also sized how much water each site would have to give back under Amazon's published Water Positive Methodology. For example, cutting Austin's water-main leaks by under 2% would offset one tower-cooled site. All results are nominal estimates from public data.</p>
+      <div class="links">
+        <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code on GitHub</a>
+        <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report (PDF)</a>
+      </div>
+    </div>
+    <figure><img src="img/water-map-wue.jpg" loading="lazy" width="1600" height="654" alt="World map of modeled water use for outside-air plus evaporative cooling: near zero across most of the world, highest across the Sahara and Arabian Peninsula, with moderate values in Australia and the U.S. Southwest."><figcaption>Water use with outside air and evaporative pads, 2024 weather. It's highest where summers are hot and dry.</figcaption></figure>
+    <figure><img src="img/water-sites.jpg" loading="lazy" width="1600" height="695" alt="Bar charts of water use at seven U.S. towns for three cooling designs. The cooling tower design uses 1.4 to 2.4 liters per kWh, roughly ten to a hundred times the other two."><figcaption>Seven U.S. towns, three designs. Each panel has its own scale; the cooling tower uses about ten times more.</figcaption></figure>
+  </div>
 </section>
 
 <section class="detail" id="me103">
