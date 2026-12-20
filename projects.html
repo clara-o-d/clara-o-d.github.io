@@ -29,14 +29,6 @@
   <div class="list">
     <h1 class="hand title">Projects</h1>
     <div class="group">
-      <p class="label">Independent</p>
-      <a class="entry" href="#water-model">
-        <div class="row"><h3>Data center cooling water</h3></div>
-        <p>How much water does it take to cool a data center, and where? An hourly model of three cooling designs, worldwide.</p>
-        <span class="chip">Dec 2026 · Python · public data</span>
-      </a>
-    </div>
-    <div class="group">
       <p class="label">Design &amp; build</p>
       <a class="entry" href="#me170">
         <div class="row"><h3>Autonomous ocean-sensor winch</h3><span class="val">ME 170</span></div>
@@ -66,6 +58,11 @@
     </div>
     <div class="group">
       <p class="label">Simulation &amp; test</p>
+      <a class="entry" href="#water-model">
+        <div class="row"><h3>Data center cooling water</h3><span class="val">independent</span></div>
+        <p>How much water does it take to cool a data center, and where? An hourly model of three cooling designs, worldwide.</p>
+        <span class="chip">Python · public data</span>
+      </a>
       <a class="entry" href="#me123-cfd">
         <div class="row"><h3>Motorcycle windscreen CFD</h3><span class="val">ME 123</span></div>
         <p>Does a taller windscreen add drag or remove it? A verified and validated RANS study in Ansys Fluent.</p>
@@ -97,7 +94,7 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="label">Independent project · December 2026</p>
+        <p class="label">Independent project</p>
         <h2 class="hand subtitle">Cooling Water</h2>
       </div>
       <p>A data center turns nearly all of its electricity into heat, and getting rid of that heat often takes water. I built an hourly Python model of a nominal 30 MW data center with three cooling designs: outside air with evaporative pads, a chiller with an open cooling tower, and a closed liquid loop with a dry cooler. I ran it at seven U.S. towns and at 14,584 sites worldwide. Every humid-air calculation uses the site's real air pressure, checked against ASHRAE data and an independent steam-table hand calculation. How hard each cooling tower can recycle its water comes from the local utility's published water chemistry (silica, hardness, chloride).</p>
