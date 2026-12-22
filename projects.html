@@ -61,7 +61,7 @@
       <a class="entry" href="#water-model">
         <div class="row"><h3>Data center cooling water</h3><span class="val">independent</span></div>
         <p>How much water does it take to cool a data center, and where? An hourly model of three cooling designs, worldwide.</p>
-        <span class="chip">Python · public data</span>
+        <span class="chip">Python · SQL · Excel</span>
       </a>
       <a class="entry" href="#me123-cfd">
         <div class="row"><h3>Motorcycle windscreen CFD</h3><span class="val">ME 123</span></div>
@@ -99,6 +99,7 @@
       </div>
       <p>A data center turns nearly all of its electricity into heat, and getting rid of that heat often takes water. I built an hourly Python model of a nominal 30 MW data center with three cooling designs: outside air with evaporative pads, a chiller with an open cooling tower, and a closed liquid loop with a dry cooler. I ran it at seven U.S. towns and at 14,584 sites worldwide. Every humid-air calculation uses the site's real air pressure, checked against ASHRAE data and an independent steam-table hand calculation. How hard each cooling tower can recycle its water comes from the local utility's published water chemistry (silica, hardness, chloride).</p>
       <p>Design choice dominates. Outside air with evaporative pads used 0.008–0.17 L per kWh of IT load. The cooling tower used 1.4–2.4 L/kWh, and it never had the lowest water use at any site in the world. At Denver and Cheyenne, thinner air raised fan power about 50%, and the cool, dry climate didn't make up for it. Dry air just meant the evaporative pads ran more. I also sized how much water each site would have to give back under Amazon's published Water Positive Methodology. For example, cutting Austin's water-main leaks by under 2% would offset one tower-cooled site. All results are nominal estimates from public data.</p>
+      <p>To make the results easy to question, I load them into a SQL database and answer eight questions with queries: which design uses the least water at each site, whether saving water also saves energy, and which assumption matters most. One query checks that the result files agree, and the report won't build if they don't. In the most water-stressed basins (1,183 of the grid sites), outside air averaged 0.15 L/kWh and the cooling tower averaged 1.9, assuming cooling water is reused four times. A Python script then writes everything to an Excel workbook, with a calculator where you pick a site, water supply, IT load and replenishment target and see the water, energy and replenishment for each design.</p>
       <div class="links">
         <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code on GitHub</a>
         <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report (PDF)</a>
