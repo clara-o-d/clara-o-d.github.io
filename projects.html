@@ -59,9 +59,9 @@
     <div class="group">
       <p class="label">Simulation &amp; test</p>
       <a class="entry" href="#water-model">
-        <div class="row"><h3>Data center cooling water</h3><span class="val">independent</span></div>
-        <p>How much water does it take to cool a data center, and where? An hourly model of three cooling designs, worldwide.</p>
-        <span class="chip">Python · SQL · Excel</span>
+        <div class="row"><h3>Data center water</h3><span class="val">independent</span></div>
+        <p>Which cooling design saves the most water, and is it worth it? A data analysis and business case.</p>
+        <span class="chip">SQL · Excel · Python</span>
       </a>
       <a class="entry" href="#me123-cfd">
         <div class="row"><h3>Motorcycle windscreen CFD</h3><span class="val">ME 123</span></div>
@@ -94,24 +94,79 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="label">Independent project</p>
-        <h2 class="hand subtitle">Cooling Water</h2>
+        <p class="label">Independent data analytics project</p>
+        <h2 class="hand subtitle">Data Center Water</h2>
       </div>
-      <p>A data center turns nearly all of its electricity into heat, and getting rid of that heat often takes water. I built an hourly Python model of a nominal 30 MW data center with three cooling designs: outside air with evaporative pads, a chiller with an open cooling tower, and a closed liquid loop with a dry cooler. I ran it at seven U.S. towns and at 14,584 sites worldwide. Every humid-air calculation uses the site's real air pressure, checked against ASHRAE data and an independent steam-table hand calculation. How hard each cooling tower can recycle its water comes from the local utility's published water chemistry (silica, hardness, chloride).</p>
-      <p>Design choice dominates. Outside air with evaporative pads used 0.008–0.17 L per kWh of IT load. The cooling tower used 1.4–2.4 L/kWh, and it never had the lowest water use at any site in the world. At Denver and Cheyenne, thinner air raised fan power about 50%, and the cool, dry climate didn't make up for it. Dry air just meant the evaporative pads ran more. I also sized how much water each site would have to give back under Amazon's published Water Positive Methodology. For example, cutting Austin's water-main leaks by under 2% would offset one tower-cooled site. All results are nominal estimates from public data.</p>
-      <p>To make the results easy to question, I load them into a SQL database and answer eight questions with queries: which design uses the least water at each site, whether saving water also saves energy, and which assumption matters most. One query checks that the result files agree, and the report won't build if they don't. In the most water-stressed basins (1,183 of the grid sites), outside air averaged 0.15 L/kWh and the cooling tower averaged 1.9, assuming cooling water is reused four times. A Python script then writes everything to an Excel workbook, with a calculator where you pick a site, water supply, IT load and replenishment target and see the water, energy and replenishment for each design.</p>
-      <p>I also wrote a one-page business summary with Austin's published utility rates. With 2024 weather, outside air with evaporative pads would cost about $1.6 million a year less to run than the cooling tower (6%) and use 99% less water. The catch is power: on hot, humid days its backup cooling needs about 10 MW more at peak. The extra grid connection and generators aren't priced in, and they could outweigh the savings.</p>
-      <div class="links">
-        <a class="tag" href="docs/dc-water-business-summary.pdf">One-page business summary (PDF)</a>
-        <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code on GitHub</a>
-        <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report (PDF)</a>
-        <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/queries.sql">SQL queries</a>
-        <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/results/water_report.xlsx">Excel workbook</a>
-      </div>
+      <p class="big">Which cooling design saves a data center the most water, and is it worth it for the business?</p>
     </div>
-    <figure><img src="img/water-map-wue.jpg" loading="lazy" width="1600" height="726" alt="World map of modeled water use for outside-air plus evaporative cooling: near zero across most of the world, highest across the Sahara and Arabian Peninsula, with moderate values in Australia and the U.S. Southwest."><figcaption>Water withdrawn per kWh of IT load with outside air and evaporative pads, at 14,584 sites in 2024 weather. It's highest where summers are hot and dry. Assumes a 30 MW data center, 27 °C supply air, and cooling water reused four times before it's drained (there's no global water-chemistry data). Triangles mark the seven U.S. towns.</figcaption></figure>
-    <figure><img src="img/water-breakeven.jpg" loading="lazy" width="1600" height="814" alt="World map comparing outside-air evaporative cooling with a liquid loop and dry cooler. Blue regions, mostly hot and dry, favor outside air on both water and energy. Green regions, mostly cold, favor the liquid loop on both. Purple regions, across the eastern U.S., Amazon, central Africa and South Asia, are a trade-off."><figcaption>Outside air or a liquid loop? In blue, outside air with evaporative pads uses less water and less energy. In green, the liquid loop with a dry cooler wins on both. In purple, outside air saves water on site but the liquid loop saves electricity. The shade shows how much water the grid would have to use per kWh it generates for the liquid loop to come out ahead overall. The cooling tower design never wins, so it's left out. The liquid loop also needs cold-plate-cooled servers.</figcaption></figure>
-    <figure><img src="img/water-sites.jpg" loading="lazy" width="1600" height="628" alt="Bar charts of water use at seven U.S. towns for three cooling designs. The cooling tower design uses 1.4 to 2.4 liters per kWh, roughly ten to a hundred times the other two."><figcaption>Seven U.S. towns, three cooling designs. Bars are 2024 and lines show the 2020–2024 range; each panel has its own scale. How many times each town's water can be reused comes from its published water chemistry, and Hayward is shown on both drinking and recycled water. Dashed lines mark AWS's 2025 fleet average (0.12 L/kWh) and Amazon's estimate of the industry average (0.84 L/kWh).</figcaption></figure>
+
+    <div class="facts">
+      <div><b>99%</b><p>less water with outside-air cooling than with a cooling tower, in Austin</p></div>
+      <div><b>$1.6M</b><p>a year off the utility bill for the same switch</p></div>
+      <div><b>14,584</b><p>locations modeled worldwide, plus seven U.S. towns in detail</p></div>
+    </div>
+
+    <div class="pair">
+      <figure class="plate chart">
+        <h3>A cooling tower uses 14 to 235 times as much water</h3>
+        <p class="legend"><span><i class="air"></i>Outside air + evaporative pads</span><span><i class="tower"></i>Chiller + cooling tower</span></p>
+        <div>
+          <div class="wrow"><b>Umatilla, OR</b><div><p><i class="air" style="width:6.2%"></i>0.17</p><p><i class="tower" style="width:84.9%"></i>2.38</p></div></div>
+          <div class="wrow"><b>Austin, TX</b><div><p><i class="air" style="width:0.9%"></i>0.024</p><p><i class="tower" style="width:64.1%"></i>1.80</p></div></div>
+          <div class="wrow"><b>New Carlisle, IN</b><div><p><i class="air" style="width:0.3%"></i>0.008</p><p><i class="tower" style="width:63.9%"></i>1.79</p></div></div>
+          <div class="wrow"><b>Denver, CO</b><div><p><i class="air" style="width:3.1%"></i>0.087</p><p><i class="tower" style="width:63.3%"></i>1.77</p></div></div>
+          <div class="wrow"><b>Herndon, VA</b><div><p><i class="air" style="width:0.4%"></i>0.012</p><p><i class="tower" style="width:53.3%"></i>1.49</p></div></div>
+          <div class="wrow"><b>Cheyenne, WY</b><div><p><i class="air" style="width:1.2%"></i>0.032</p><p><i class="tower" style="width:52.9%"></i>1.48</p></div></div>
+          <div class="wrow"><b>Hayward, CA</b><div><p><i class="air" style="width:0.3%"></i>0.008</p><p><i class="tower" style="width:48.9%"></i>1.37</p></div></div>
+        </div>
+        <figcaption>Liters of water per kWh of computing, 2024 weather</figcaption>
+      </figure>
+      <figure class="plate chart">
+        <h3>Water is the biggest part of the savings</h3>
+        <p class="legend"><span>Outside air vs. cooling tower in Austin, per year</span></p>
+        <div class="bill">
+          <div class="brow save"><span>Water and sewer</span><div><i style="left:32.0%;width:35.4%"></i><b style="left:calc(67.4% + 8px)">+$1.2M</b></div></div>
+          <div class="brow save"><span>Electricity used</span><div><i style="left:32.0%;width:31.5%"></i><b style="left:calc(63.5% + 8px)">+$1.0M</b></div></div>
+          <div class="brow cost"><span>Peak power charges</span><div><i style="left:12.6%;width:19.4%"></i><b style="right:calc(87.4% + 8px)">−$0.6M</b></div></div>
+          <div class="brow net"><span>Net savings</span><div><i style="left:32.0%;width:47.5%"></i><b style="left:calc(79.5% + 8px)">$1.6M</b></div></div>
+        </div>
+        <figcaption>30 MW data center at Austin's published utility rates. Construction and extra grid capacity aren't included.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols" style="margin-top:56px">
+      <div class="text">
+        <p><strong>My recommendation:</strong> for standard air-cooled servers, use outside air with evaporative pads. It used less water and less electricity than a cooling tower in all seven towns.</p>
+        <p><strong>The main risk is power.</strong> On hot, humid days it needs about 10 MW more at peak. The cost of that extra capacity could outweigh the savings, so I'd price it first.</p>
+        <div class="links">
+          <a class="tag" href="docs/dc-water-business-summary.pdf">One-page business summary</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/queries.sql">SQL queries</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/results/water_report.xlsx">Excel workbook</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code</a>
+        </div>
+      </div>
+      <dl class="stats how">
+        <div><dt>SQL</dt><dd>Eight queries that rank designs, find the assumptions that matter most, and check the data</dd></div>
+        <div><dt>Excel</dt><dd>An automated report with a calculator for site, water supply, load and replenishment</dd></div>
+        <div><dt>Python</dt><dd>An hourly water and energy model, checked against ASHRAE data</dd></div>
+        <div><dt>Replenishment</dt><dd>What each U.S. site would need to give back under Amazon's Water Positive Methodology</dd></div>
+      </dl>
+    </div>
+
+    <div class="pair" style="margin-top:56px">
+      <figure class="plate chart">
+        <h3>Outside air needs the most water in hot deserts</h3>
+        <img src="img/water-map-wue.jpg" loading="lazy" width="1800" height="810" alt="World map of water use with outside-air cooling. Most of the world is near zero. The Sahara and the Arabian Peninsula are highest, with moderate use in Australia, southern Africa and the U.S. Southwest.">
+        <div class="legend"><span>Liters per kWh</span><div class="ramp water"><i></i><span><b>0</b><b>0.2</b><b>0.4</b><b>0.6</b><b>0.8+</b></span></div></div>
+      </figure>
+      <figure class="plate chart">
+        <h3>With liquid-cooled servers, the best choice depends on place</h3>
+        <img src="img/water-choice.jpg" loading="lazy" width="1800" height="810" alt="World map comparing outside air with a liquid loop. Outside air wins on water and energy across much of Africa, the Middle East and Australia. The liquid loop wins on both in the far north, Tibet and the Andes. Much of the eastern U.S., Brazil, India and Europe is a trade-off.">
+        <p class="legend"><span><i class="air"></i>Outside air wins on water and energy</span><span><i class="loop"></i>Liquid loop wins on both</span><span><i class="mix"></i>Trade-off: outside air saves water, liquid loop saves energy</span></p>
+      </figure>
+    </div>
+    <p class="cap">Yellow dots are the seven U.S. towns. Maps assume cooling water is reused four times. All results are estimates from public data, not Amazon's numbers.</p>
   </div>
 </section>
 
