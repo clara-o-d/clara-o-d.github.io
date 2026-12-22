@@ -61,7 +61,7 @@
       <a class="entry" href="#water-model">
         <div class="row"><h3>Data center water</h3><span class="val">independent</span></div>
         <p>Which cooling design saves the most water, and is it worth it? A data analysis and business case.</p>
-        <span class="chip">SQL · Excel · Python</span>
+        <span class="chip">SQL · Tableau · Excel · Python</span>
       </a>
       <a class="entry" href="#me123-cfd">
         <div class="row"><h3>Motorcycle windscreen CFD</h3><span class="val">ME 123</span></div>
@@ -106,21 +106,34 @@
       <div><b>14,584</b><p>locations modeled worldwide, plus seven U.S. towns in detail</p></div>
     </div>
 
-    <div class="pair">
-      <figure class="plate chart">
-        <h3>A cooling tower uses 14 to 235 times as much water</h3>
-        <p class="legend"><span><i class="air"></i>Outside air + evaporative pads</span><span><i class="tower"></i>Chiller + cooling tower</span></p>
-        <div>
-          <div class="wrow"><b>Umatilla, OR</b><div><p><i class="air" style="width:6.2%"></i>0.17</p><p><i class="tower" style="width:84.9%"></i>2.38</p></div></div>
-          <div class="wrow"><b>Austin, TX</b><div><p><i class="air" style="width:0.9%"></i>0.024</p><p><i class="tower" style="width:64.1%"></i>1.80</p></div></div>
-          <div class="wrow"><b>New Carlisle, IN</b><div><p><i class="air" style="width:0.3%"></i>0.008</p><p><i class="tower" style="width:63.9%"></i>1.79</p></div></div>
-          <div class="wrow"><b>Denver, CO</b><div><p><i class="air" style="width:3.1%"></i>0.087</p><p><i class="tower" style="width:63.3%"></i>1.77</p></div></div>
-          <div class="wrow"><b>Herndon, VA</b><div><p><i class="air" style="width:0.4%"></i>0.012</p><p><i class="tower" style="width:53.3%"></i>1.49</p></div></div>
-          <div class="wrow"><b>Cheyenne, WY</b><div><p><i class="air" style="width:1.2%"></i>0.032</p><p><i class="tower" style="width:52.9%"></i>1.48</p></div></div>
-          <div class="wrow"><b>Hayward, CA</b><div><p><i class="air" style="width:0.3%"></i>0.008</p><p><i class="tower" style="width:48.9%"></i>1.37</p></div></div>
+    <figure class="plate chart">
+      <a href="https://public.tableau.com/app/profile/clara.drysdale/viz/cooling_water/Coolingdashboard"><img src="img/water-dashboard.jpg" width="2300" height="1690" alt="Tableau dashboard with four charts: water use by town for three cooling designs, a world map of water use, the yearly utility bill in Austin, and Austin's peak power by month."></a>
+      <figcaption><a href="https://public.tableau.com/app/profile/clara.drysdale/viz/cooling_water/Coolingdashboard">Open the interactive Tableau dashboard</a> to change the weather year or the cooling design.</figcaption>
+    </figure>
+
+    <div class="cols" style="margin-top:56px">
+      <div class="text">
+        <p><strong>My recommendation:</strong> for standard air-cooled servers, use outside air with evaporative pads. It used less water and less electricity than a cooling tower in all seven towns.</p>
+        <p><strong>The main risk is power.</strong> On hot, humid days it needs about 10 MW more at peak. The cost of that extra capacity could outweigh the savings, so I'd price it first.</p>
+        <div class="links">
+          <a class="tag" href="https://public.tableau.com/app/profile/clara.drysdale/viz/cooling_water/Coolingdashboard">Tableau dashboard</a>
+          <a class="tag" href="docs/dc-water-business-summary.pdf">One-page business summary</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/queries.sql">SQL queries</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/results/water_report.xlsx">Excel workbook</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report</a>
+          <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code</a>
         </div>
-        <figcaption>Liters of water per kWh of computing, 2024 weather</figcaption>
-      </figure>
+      </div>
+      <dl class="stats how">
+        <div><dt>SQL</dt><dd>Eight queries that rank designs, find the assumptions that matter most, and check the data</dd></div>
+        <div><dt>Tableau</dt><dd>An interactive dashboard of water use, cost and peak power</dd></div>
+        <div><dt>Excel</dt><dd>An automated report with a calculator for site, water supply, load and replenishment</dd></div>
+        <div><dt>Python</dt><dd>An hourly water and energy model, checked against ASHRAE data</dd></div>
+        <div><dt>Replenishment</dt><dd>What each U.S. site would need to give back under Amazon's Water Positive Methodology</dd></div>
+      </dl>
+    </div>
+
+    <div class="pair" style="margin-top:56px">
       <figure class="plate chart">
         <h3>Water is the biggest part of the savings</h3>
         <p class="legend"><span>Outside air vs. cooling tower in Austin, per year</span></p>
@@ -132,41 +145,13 @@
         </div>
         <figcaption>30 MW data center at Austin's published utility rates. Construction and extra grid capacity aren't included.</figcaption>
       </figure>
-    </div>
-
-    <div class="cols" style="margin-top:56px">
-      <div class="text">
-        <p><strong>My recommendation:</strong> for standard air-cooled servers, use outside air with evaporative pads. It used less water and less electricity than a cooling tower in all seven towns.</p>
-        <p><strong>The main risk is power.</strong> On hot, humid days it needs about 10 MW more at peak. The cost of that extra capacity could outweigh the savings, so I'd price it first.</p>
-        <div class="links">
-          <a class="tag" href="docs/dc-water-business-summary.pdf">One-page business summary</a>
-          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/queries.sql">SQL queries</a>
-          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/results/water_report.xlsx">Excel workbook</a>
-          <a class="tag" href="https://github.com/clara-o-d/dc-water-model/blob/main/report/report.pdf">Full report</a>
-          <a class="tag" href="https://github.com/clara-o-d/dc-water-model">Code</a>
-        </div>
-      </div>
-      <dl class="stats how">
-        <div><dt>SQL</dt><dd>Eight queries that rank designs, find the assumptions that matter most, and check the data</dd></div>
-        <div><dt>Excel</dt><dd>An automated report with a calculator for site, water supply, load and replenishment</dd></div>
-        <div><dt>Python</dt><dd>An hourly water and energy model, checked against ASHRAE data</dd></div>
-        <div><dt>Replenishment</dt><dd>What each U.S. site would need to give back under Amazon's Water Positive Methodology</dd></div>
-      </dl>
-    </div>
-
-    <div class="pair" style="margin-top:56px">
-      <figure class="plate chart">
-        <h3>Outside air needs the most water in hot deserts</h3>
-        <img src="img/water-map-wue.jpg" loading="lazy" width="1800" height="810" alt="World map of water use with outside-air cooling. Most of the world is near zero. The Sahara and the Arabian Peninsula are highest, with moderate use in Australia, southern Africa and the U.S. Southwest.">
-        <div class="legend"><span>Liters per kWh</span><div class="ramp water"><i></i><span><b>0</b><b>0.2</b><b>0.4</b><b>0.6</b><b>0.8+</b></span></div></div>
-      </figure>
       <figure class="plate chart">
         <h3>With liquid-cooled servers, the best choice depends on place</h3>
         <img src="img/water-choice.jpg" loading="lazy" width="1800" height="810" alt="World map comparing outside air with a liquid loop. Outside air wins on water and energy across much of Africa, the Middle East and Australia. The liquid loop wins on both in the far north, Tibet and the Andes. Much of the eastern U.S., Brazil, India and Europe is a trade-off.">
         <p class="legend"><span><i class="air"></i>Outside air wins on water and energy</span><span><i class="loop"></i>Liquid loop wins on both</span><span><i class="mix"></i>Trade-off: outside air saves water, liquid loop saves energy</span></p>
       </figure>
     </div>
-    <p class="cap">Yellow dots are the seven U.S. towns. Maps assume cooling water is reused four times. All results are estimates from public data, not Amazon's numbers.</p>
+    <p class="cap">Yellow dots are the seven U.S. towns. The map assumes cooling water is reused four times. All results are estimates from public data, not Amazon's numbers.</p>
   </div>
 </section>
 
